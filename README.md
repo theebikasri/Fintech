@@ -1,19 +1,19 @@
 # FinGuard AI – Intelligent Subscription & Bill Assistant
 
-An AI-powered financial assistant designed to help users track monthly utility bills, understand recurring expenses, and manage subscription-related queries.
+An AI-powered financial assistant designed to help users track monthly utility bills, understand recurring expenses and manage subscription-related queries.
 
-FinGuard AI combines **Agentic AI, Retrieval-Augmented Generation (RAG), and deterministic Python tools** to make financial tracking more conversational, accurate, and transparent.
+FinGuard AI combines **Agentic AI, Retrieval-Augmented Generation (RAG) and deterministic Python tools** to make financial tracking more conversational, accurate and transparent.
 
 ## Why I Built This
 
-Keeping track of monthly bills and recurring subscriptions can be difficult. People often forget previous bill amounts, overlook unexpected increases, or struggle to find the correct process for managing subscriptions.
+Keeping track of monthly bills and recurring subscriptions can be difficult. People often forget previous bill amounts, overlook unexpected increases or struggle to find the correct process for managing subscriptions.
 
-I built FinGuard AI to address these problems through a conversational AI application that retrieves historical financial records, calculates bill variations, and assists users with subscription-related questions.
+I built FinGuard AI to address these problems through a conversational AI application that retrieves historical financial records, calculates bill variations and assists users with subscription-related questions.
 
 ## Key Features
 
 ### 1. Intelligent Bill Tracking
-- Track monthly utility bills such as electricity, water, gas, and broadband.
+- Track monthly utility bills such as electricity, water, gas and broadband.
 - Retrieve previous bill records using semantic search.
 - Compare current and previous bill amounts.
 - Calculate differences and percentage variations using Python.
@@ -40,8 +40,8 @@ I built FinGuard AI to address these problems through a conversational AI applic
 
 ### 5. Execution Transparency
 - Streams backend execution events to the frontend.
-- Displays agent execution, retrieval, tool calls, and data persistence.
-- Shows running, completed, and failed execution states.
+- Displays agent execution, retrieval, tool calls and data persistence.
+- Shows running, completed and failed execution states.
 
 ## How It Works
 
@@ -149,7 +149,7 @@ python -m unittest discover -s tests -v
 - **Contextual retrieval:** FAISS retrieves relevant historical records to support bill comparisons.
 - **Separation of responsibilities:** Dedicated agents handle bill analysis and subscription assistance.
 - **Execution visibility:** Streaming events make backend processing visible through the user interface.
-- **Safe subscription assistance:** Provides guidance and email drafts without directly accessing accounts, cancelling subscriptions, or sending emails.
+- **Safe subscription assistance:** Provides guidance and email drafts without directly accessing accounts, cancelling subscriptions or sending emails.
 
 ## Future Improvements
 
