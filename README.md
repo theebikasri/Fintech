@@ -1,135 +1,163 @@
-# FinGuard AI - Intelligent Subscription & Bill Assistant
+# FinGuard AI – Intelligent Subscription & Bill Assistant
 
-An Agentic AI application tailored exclusively for Indian users and Indian Rupees (₹/INR). FinGuard AI uses Google Gemini (`gemini-2.5-flash`), `gemini-embedding-001`, a FAISS vector database for Simple RAG retrieval, and deterministic Python tools to track recurring subscriptions and utility bill variances.
+An AI-powered financial assistant designed to help users track monthly utility bills, understand recurring expenses, and manage subscription-related queries.
 
----
+FinGuard AI combines **Agentic AI, Retrieval-Augmented Generation (RAG), and deterministic Python tools** to make financial tracking more conversational, accurate, and transparent.
 
-## 🌟 Key Features
+## Why I Built This
 
-1. **Strict INR (₹) Enforcement**:
-   - Built exclusively for Indian Rupee amounts formatted using standard Indian numbering systems (e.g. `₹1,25,000`, `₹1,850`, `₹649/month`). Zero foreign currency references.
+Keeping track of monthly bills and recurring subscriptions can be difficult. People often forget previous bill amounts, overlook unexpected increases, or struggle to find the correct process for managing subscriptions.
 
-2. **Simple RAG Architecture**:
-   - Uses `gemini-embedding-001` for vector embedding generation.
-   - Uses `FAISS` to store and retrieve historical bill and subscription records semantically.
+I built FinGuard AI to address these problems through a conversational AI application that retrieves historical financial records, calculates bill variations, and assists users with subscription-related questions.
 
-3. **Deterministic Python Tools**:
-   - `get_previous_bill(bill_name)`: Retrieves stored bill records from memory (`data/bills.json`).
-   - `calculate_bill_change(previous_amount, current_amount)`: Accurately computes bill differences and percentage variances using Python math engine.
-   - `save_bill(bill_name, current_amount, month)`: Persists updated bill amounts into memory.
+## Key Features
 
-4. **Agentic Tool Execution Trace**:
-   - Streams actual backend agent, RAG, deterministic Python tool, and persistence events to the UI with running, completed, and failed states.
+### 1. Intelligent Bill Tracking
+- Track monthly utility bills such as electricity, water, gas, and broadband.
+- Retrieve previous bill records using semantic search.
+- Compare current and previous bill amounts.
+- Calculate differences and percentage variations using Python.
+- Save updated bill records for future comparisons.
 
-5. **Conversational Subscription Assistant**:
-   - Uses Gemini 2.5 Flash function calling for cancellation, auto-renewal, refund, unexpected-charge, dispute, status, email-draft, and general subscription questions.
-   - Maintains conversation context in the cancellation card and routes to verified official help pages when available. Unknown services never receive invented instructions or URLs.
-   - Does not access accounts, perform cancellations, or send emails.
+### 2. AI-Powered Subscription Assistant
+- Answer subscription-related questions.
+- Explain cancellation and auto-renewal processes.
+- Assist with refund and unexpected-charge queries.
+- Generate cancellation email drafts.
+- Provide verified official support resources when available.
 
----
+### 3. Retrieval-Augmented Generation (RAG)
+- Generate embeddings using Google's `gemini-embedding-001`.
+- Store and retrieve historical records using FAISS.
+- Retrieve relevant bill information before generating responses.
+- Apply category-based filtering for relevant bill retrieval.
 
-## 🏗️ System Architecture
+### 4. Agentic AI and Tool Calling
+- Uses Gemini 2.5 Flash to understand user requests.
+- Routes queries through dedicated bill and subscription agents.
+- Selects appropriate Python tools based on user intent.
+- Separates AI-based reasoning from deterministic financial calculations.
 
-```text
-User Input ("My electricity bill this month is ₹2430")
-    │
-    ▼
-FinGuard Agent (`agent.py`)
-    │
-    ▼
-Supervisor (`supervisor_agent.py`) ──► Gemini intent extraction (`gemini-2.5-flash`)
-    │
-    ▼
-Bill Agent (`bill_agent.py`) ──► Category-filtered FAISS history (`gemini-embedding-001`)
-    │
-    ▼
-Deterministic Python tools (`get_previous_bill`, `calculate_bill_change`, `save_bill`)
-    │
-    ▼
-FAISS and JSON memory update
-    │
-    ▼
-Final response + execution events streamed over `/api/analyze/stream`
-    │
-    ▼
-React execution trace and financial summary
+### 5. Execution Transparency
+- Streams backend execution events to the frontend.
+- Displays agent execution, retrieval, tool calls, and data persistence.
+- Shows running, completed, and failed execution states.
+
+## How It Works
+
+FinGuard AI uses an agent-based architecture where different components handle specific responsibilities.
+
+**Bill Tracking Workflow**
+
+1. The user enters a bill amount.
+2. The supervisor agent identifies the request.
+3. The bill agent retrieves relevant historical records using FAISS.
+4. Python tools calculate the bill difference and percentage variation.
+5. Updated records are saved for future retrieval.
+6. The frontend displays the financial summary and execution trace.
+
+**Subscription Workflow**
+
+1. The user submits a subscription-related question.
+2. Gemini identifies the intent and relevant service.
+3. The assistant selects the appropriate tool.
+4. Verified guidance or an email draft is generated.
+5. Execution events are displayed in the interface.
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python, JavaScript |
+| AI Model | Google Gemini 2.5 Flash |
+| Embedding Model | Gemini Embedding 001 |
+| Vector Database | FAISS |
+| AI Architecture | Agentic AI, RAG, Function Calling |
+| Backend | Flask |
+| Frontend | React.js, Vite |
+| Styling | CSS |
+| Data Storage | JSON, FAISS |
+| Communication | REST API, Server-Sent Events |
+
+## Getting Started
+
+### Prerequisites
+- Python 3.10 or later
+- Node.js 18 or later
+- Google Gemini API key
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/theebikasri/Fintech.git
+cd Fintech
 ```
-
-Subscription questions use the same Gemini model through `/api/subscription-assistant/stream`. Gemini selects Python tools for intent classification, service identification, verified guidance, and cancellation email drafts; each selection and execution is streamed to the existing execution trace.
-
-The configured `GEMINI_MODEL` is used when available. If Google explicitly reports that the model is no longer available to the API key, FinGuard retries with `gemini-3.5-flash-lite` and records that fallback in the execution trace.
-
----
-
-## 🚀 Quick Start Guide
-
-### 1. Prerequisites
-- Python 3.10+
-- Node.js 18+
 
 ### 2. Backend Setup
+
 ```bash
 cd backend
-python -m pip install -r requirements.txt
+python -m venv venv
+```
+
+Activate the virtual environment:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure your Gemini API key using the environment variable expected by the backend.
+
+Start the backend:
+
+```bash
 python app.py
 ```
-*The backend server runs on `http://localhost:5000`.*
+
+The backend runs on `http://localhost:5000`.
 
 ### 3. Frontend Setup
+
+Open another terminal:
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-*The frontend application runs on `http://localhost:3000`.*
 
-### 4. Backend Tests
+Open the local frontend URL displayed by Vite.
+
+### 4. Run Backend Tests
+
 ```bash
 cd backend
 python -m unittest discover -s tests -v
 ```
 
----
+## Design Decisions
 
-## 📁 Project Structure
+- **INR-focused:** Designed exclusively for Indian Rupee transactions with Indian number formatting.
+- **Accurate calculations:** Python handles bill differences and percentage calculations instead of relying on LLM-generated arithmetic.
+- **Contextual retrieval:** FAISS retrieves relevant historical records to support bill comparisons.
+- **Separation of responsibilities:** Dedicated agents handle bill analysis and subscription assistance.
+- **Execution visibility:** Streaming events make backend processing visible through the user interface.
+- **Safe subscription assistance:** Provides guidance and email drafts without directly accessing accounts, cancelling subscriptions, or sending emails.
 
-```text
-finguard-ai/
-├── backend/
-│   ├── app.py                # Flask REST and streaming API endpoints
-│   ├── agent.py              # FinGuard Agent orchestrator with RAG & Tool Calling
-│   ├── gemini_service.py     # Gemini API integration & Tool Declarations
-│   ├── tools.py              # Python tools (get_previous_bill, calculate_bill_change, save_bill)
-│   ├── rag.py                # RAG module using FAISS & gemini-embedding-001
-│   ├── calculations.py       # Indian numbering formatting & financial math
-│   ├── prompts.py            # Gemini system prompts
-│   ├── requirements.txt      # Backend Python dependencies
-│   ├── .env                  # API Key configuration
-│   └── data/
-│       ├── bills.json        # Stored utility bill records
-│       └── faiss_index/      # FAISS vector store database files
-├── frontend/
-│   ├── src/
-│   │   ├── App.jsx           # Main React component
-│   │   ├── index.css         # Fintech design system & tokens
-│   │   ├── components/       # UI components (Header, Snapshot, Trace Log, etc.)
-│   │   └── services/api.js   # API service client
-│   └── package.json
-└── README.md
-```
+## Future Improvements
+
+- Integration with secure financial data sources.
+- More advanced expense analytics and monthly spending insights.
+- Improved historical financial reporting.
+- Automated reminders for recurring bills and subscriptions.
 
 ---
 
-## 🎓 College Presentation Key Talking Points
-
-1. **RAG Module**: [`backend/rag.py`](file:///e:/Aivar%20Innovations/TASK1/Ai%20Agents/finguard-ai/backend/rag.py)
-   - Embeddings created via `get_embedding()` using **`gemini-embedding-001`**.
-   - Vector search performed using FAISS: `self.index.search()`.
-
-2. **Tool Calling**: [`backend/tools.py`](file:///e:/Aivar%20Innovations/TASK1/Ai%20Agents/finguard-ai/backend/tools.py)
-   - Exact mathematical calculations handled by Python, avoiding LLM hallucinations.
-
-3. **Live Execution Events**: `/api/analyze/stream` sends request-scoped server-sent events to the React client. The existing JSON endpoints remain available.
-
-4. **Data Integrity**:
-   - Utility bills (Electricity, Water, Gas) are handled separately from recurring subscriptions (Netflix, Spotify).
+**Built as an AI/ML project exploring Agentic AI, RAG, LLM tool calling and practical financial automation.**
